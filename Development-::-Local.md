@@ -21,10 +21,9 @@ _Register_ Mutation
 ```
 mutation($input: RegisterInput!) {
   register(input: $input) {
+    email
     firstName
     lastName
-    id
-    email
   }
 }
 ```
@@ -54,9 +53,9 @@ mutation ($input: LoginInput!) {
   login (input: $input){
     token
     user {
+      email
       firstName
       lastName
-      email
     }
   }
 }
@@ -83,9 +82,9 @@ _UpdateUser_ Mutation
 mutation ($input: UpdateUserInput!) {
   updateUser (input: $input){
     user {
+      email
       firstName
       lastName
-      email
     }
   }
 }
@@ -116,7 +115,6 @@ query ($input: FetchUserInput!) {
     user {
       firstName
       lastName
-      id
     }
   }
 }
