@@ -26,6 +26,123 @@ Install dependencies and build database
 
     $ bundle install && rails db:migrate
 
+#### Graphiql
+_Register_ Mutation
+```
+mutation($input: RegisterInput!) {
+  register(input: $input) {
+    email
+    firstName
+    lastName
+  }
+}
+```
+
+Query Parameters
+
+```
+{
+  "input": {
+    "firstName": "[FIRST_NAME]",
+    "lastName": "[LAST_NAME]",
+    "authProvider": {
+      "credentials": {
+      	"email": "[EMAIL]",
+    	"password": "[PASSWORD]"
+      }
+    }
+  }
+}
+```
+
+***
+
+_Login_ Mutation
+```
+mutation ($input: LoginInput!) {
+  login (input: $input){
+    token
+    user {
+      email
+      firstName
+      lastName
+    }
+  }
+}
+```
+
+Query Parameters
+
+```
+{
+  "input": {
+    "credentials": {
+      "email": "[EMAIL]",
+      "password": "[PASSWORD]"
+    }
+  }
+}
+```
+
+***
+
+
+_UpdateUser_ Mutation
+```
+mutation ($input: UpdateUserInput!) {
+  updateUser (input: $input){
+    user {
+      email
+      firstName
+      lastName
+    }
+  }
+}
+```
+
+Query Parameters
+
+```
+{
+  "input": {
+    "arguments": {
+      "email": "[EMAIL]",
+      "firstName": "[FIRST_NAME]",
+      "lastName": "[LAST_NAME]",
+      "password": "[PASSWORD]",
+      "token": "[JWT_TOKEN]",
+    }
+  }
+}
+```
+***
+
+
+_FetchUser_ Query
+```
+query ($input: FetchUserInput!) {
+  fetchUser(input: $input) {
+    user {
+      firstName
+      lastName
+    }
+  }
+}
+```
+
+Query Parameters
+
+```
+{
+  "input": {
+    "arguments": {
+      "id": "[USER_ID]",
+      "token": "[JWT_TOKEN]"
+    }
+  }
+}
+```
+
 #### Test
     $ rails test
 
