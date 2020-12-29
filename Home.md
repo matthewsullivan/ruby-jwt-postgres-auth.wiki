@@ -21,11 +21,6 @@ Install dependencies and build database
 #### Serve
     $ rails s
 
-#### Setup
-Install dependencies and build database
-
-    $ bundle install && rails db:migrate
-
 #### Graphiql
 _Register_ Mutation
 ```
