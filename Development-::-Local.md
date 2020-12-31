@@ -16,119 +16,33 @@ Install dependencies and build database
 #### Serve
     $ rails s
 
-#### Graphiql
-_Register_ Mutation
+#### cURLS
+Register
 ```
-mutation($input: RegisterInput!) {
-  register(input: $input) {
-    email
-    firstName
-    lastName
-  }
-}
+curl --location --request POST 'http://127.0.0.1:3000/graph' \
+--header 'Content-Type: application/json' \
+--data-raw '{"query":"mutation($input: RegisterInput!) {register(input: $input) {email firstName lastName}}","variables":{"input":{"firstName":"[FIRST_NAME]","lastName":"[LAST_NAME]","authProvider":{"credentials":{"email":"[EMAIL]","password":"[PASSWORD]"}}}}}'
 ```
 
-Query Parameters
-
+Login
 ```
-{
-  "input": {
-    "firstName": "[FIRST_NAME]",
-    "lastName": "[LAST_NAME]",
-    "authProvider": {
-      "credentials": {
-      	"email": "[EMAIL]",
-    	"password": "[PASSWORD]"
-      }
-    }
-  }
-}
+curl --location --request POST 'http://127.0.0.1:3000/graph' \
+--header 'Content-Type: application/json' \
+--data-raw '{"query":"mutation ($input: LoginInput!) {login (input: $input){token user {email firstName lastName}}}","variables":{"input":{"credentials":{"email":"[EMAIL]","password":"[PASSWORD]"}}}}'
 ```
 
-***
-
-_Login_ Mutation
+Update User
 ```
-mutation ($input: LoginInput!) {
-  login (input: $input){
-    token
-    user {
-      email
-      firstName
-      lastName
-    }
-  }
-}
+curl --location --request POST 'http://127.0.0.1:3000/graph' \
+--header 'Authorization: Bearer: [TOKEN]' \
+--header 'Content-Type: application/json' \
+--data-raw '{"query":"mutation ($input: UpdateUserInput!) {updateUser (input: $input){user {email firstName lastName}}}","variables":{"input":{"arguments":{"email":"[EMAIL]","firstName":"[FIRST_NAME]","lastName":"[LAST_NAME]","password":"[PASSWORD]"}}}}'
 ```
 
-Query Parameters
-
+Fetch User
 ```
-{
-  "input": {
-    "credentials": {
-      "email": "[EMAIL]",
-      "password": "[PASSWORD]"
-    }
-  }
-}
-```
-
-***
-
-
-_UpdateUser_ Mutation
-```
-mutation ($input: UpdateUserInput!) {
-  updateUser (input: $input){
-    user {
-      email
-      firstName
-      lastName
-    }
-  }
-}
-```
-
-Query Parameters
-
-```
-{
-  "input": {
-    "arguments": {
-      "email": "[EMAIL]",
-      "firstName": "[FIRST_NAME]",
-      "lastName": "[LAST_NAME]",
-      "password": "[PASSWORD]",
-      "token": "[JWT_TOKEN]",
-    }
-  }
-}
-```
-***
-
-
-_FetchUser_ Query
-```
-query ($input: FetchUserInput!) {
-  fetchUser(input: $input) {
-    user {
-      firstName
-      lastName
-    }
-  }
-}
-```
-
-Query Parameters
-
-```
-{
-  "input": {
-    "arguments": {
-      "id": "[USER_ID]",
-      "token": "[JWT_TOKEN]"
-    }
-  }
-}
+curl --location --request POST 'http://127.0.0.1:3000/graph' \
+--header 'Authorization: [TOKEN]' \
+--header 'Content-Type: application/json' \
+--data-raw '{"query":"query ($input: FetchUserInput!) {fetchUser(input: $input) {user {firstName lastName id}}}","variables":{"input":{"arguments":{"id":"[USER_ID]"}}}}'
 ```
